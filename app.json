@@ -1,0 +1,50 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/shengmu/shengmu",
+    "pages/yunmu/yunmu",
+    "pages/zhengti/zhengti",
+    "pages/shengdiao/shengdiao"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#c0392b",
+    "navigationBarTitleText": "在线读拼音",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#fdf6e3"
+  },
+  "tabBar": {
+    "color": "#8a7a60",
+    "selectedColor": "#c0392b",
+    "backgroundColor": "#fdf6e3",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/shengmu/shengmu",
+        "text": "声母",
+        "iconPath": "images/shengmu.png",
+        "selectedIconPath": "images/shengmu_active.png"
+      },
+      {
+        "pagePath": "pages/yunmu/yunmu",
+        "text": "韵母",
+        "iconPath": "images/yunmu.png",
+        "selectedIconPath": "images/yunmu_active.png"
+      },
+      {
+        "pagePath": "pages/zhengti/zhengti",
+        "text": "整体认读",
+        "iconPath": "images/zhengti.png",
+        "selectedIconPath": "images/zhengti_active.png"
+      },
+      {
+        "pagePath": "pages/shengdiao/shengdiao",
+        "text": "四声",
+        "iconPath": "images/shengdiao.png",
+        "selectedIconPath": "images/shengdiao_active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

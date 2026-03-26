@@ -1,0 +1,28 @@
+<!-- pages/zhengti/zhengti.wxml -->
+<view class="page-container">
+  <view class="intro-banner">
+    <text class="highlight">整体认读音节</text>共 16 个，不能拼读，需要整体记忆。
+  </view>
+
+  <view class="section-header">
+    <text class="section-title">整体认读音节</text>
+    <view class="section-line"></view>
+  </view>
+  <view class="section-desc">共 16 个</view>
+
+  <view class="grid">
+    <view
+      class="card zhengti-card {{playingId === item.py ? 'playing' : ''}}"
+      wx:for="{{list}}" wx:key="py"
+      data-item="{{item}}"
+      bindtap="onCardTap">
+      <view class="card-top-bar" style="background:#2d6a4f;"></view>
+      <text class="card-pinyin">{{item.py}}</text>
+      <text class="card-char" style="color:#2d6a4f;">{{item.char}}</text>
+    </view>
+  </view>
+</view>
+
+<view class="play-toast {{showToast ? 'show' : ''}}">
+  🔊 {{toastText}}
+</view>

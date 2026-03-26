@@ -1,0 +1,119 @@
+/* app.wxss - 全局样式 */
+page {
+  background-color: #fdf6e3;
+  font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  color: #1a1008;
+}
+
+/* 通用卡片 */
+.card {
+  background: #ffffff;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(26,16,8,0.10);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24rpx 12rpx 20rpx;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.card.playing {
+  transform: scale(0.95);
+}
+
+.card-top-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 6rpx;
+  border-radius: 16rpx 16rpx 0 0;
+}
+
+.card-pinyin {
+  font-size: 52rpx;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 8rpx;
+  color: #1a1008;
+}
+
+.card-char {
+  font-size: 36rpx;
+  line-height: 1.2;
+}
+
+/* 分区标题 */
+.section-header {
+  padding: 32rpx 32rpx 12rpx;
+  display: flex;
+  align-items: center;
+}
+
+.section-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #c0392b;
+  margin-right: 16rpx;
+  flex-shrink: 0;
+}
+
+.section-line {
+  flex: 1;
+  height: 2rpx;
+  background: linear-gradient(90deg, #c9a84c, transparent);
+}
+
+.section-desc {
+  font-size: 24rpx;
+  color: #8a7a60;
+  padding: 0 32rpx 20rpx;
+}
+
+/* 网格 */
+.grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 24rpx 24rpx;
+  gap: 16rpx;
+}
+
+/* 提示横幅 */
+.intro-banner {
+  margin: 24rpx 32rpx 8rpx;
+  background: linear-gradient(135deg, #fff9ee, #fff);
+  border: 2rpx solid #c9a84c;
+  border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  font-size: 26rpx;
+  line-height: 1.8;
+  color: #5a4a30;
+}
+
+.intro-banner text.highlight {
+  color: #c0392b;
+  font-weight: 700;
+}
+
+/* 分割线 */
+.divider {
+  height: 2rpx;
+  background: linear-gradient(90deg, transparent, #e8d8b0, transparent);
+  margin: 16rpx 32rpx;
+}
+
+/* 播放波纹动画 */
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.6; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+.ripple {
+  position: absolute;
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+  animation: ripple 0.5s ease-out forwards;
+}

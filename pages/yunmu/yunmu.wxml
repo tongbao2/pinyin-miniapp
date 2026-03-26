@@ -1,0 +1,90 @@
+<!-- pages/yunmu/yunmu.wxml -->
+<scroll-view scroll-y class="page-container">
+  <view class="intro-banner">
+    <text class="highlight">韵母</text>共 24 个，分为单韵母、复韵母、鼻韵母和特殊韵母。
+  </view>
+
+  <!-- 单韵母 -->
+  <view class="section-header">
+    <text class="section-title">单韵母</text>
+    <view class="section-line"></view>
+  </view>
+  <view class="section-desc">共 6 个</view>
+  <view class="grid">
+    <view
+      class="card yunmu-card {{playingId === 'dan_'+item.py ? 'playing' : ''}}"
+      wx:for="{{danList}}" wx:key="py"
+      data-item="{{item}}" data-group="dan"
+      bindtap="onCardTap">
+      <view class="card-top-bar" style="background:#2c5f8a;"></view>
+      <text class="card-pinyin">{{item.py}}</text>
+      <text class="card-char" style="color:#2c5f8a;">{{item.char}}</text>
+    </view>
+  </view>
+
+  <view class="divider"></view>
+
+  <!-- 复韵母 -->
+  <view class="section-header">
+    <text class="section-title">复韵母</text>
+    <view class="section-line"></view>
+  </view>
+  <view class="section-desc">共 8 个</view>
+  <view class="grid">
+    <view
+      class="card yunmu-card {{playingId === 'fu_'+item.py ? 'playing' : ''}}"
+      wx:for="{{fuList}}" wx:key="py"
+      data-item="{{item}}" data-group="fu"
+      bindtap="onCardTap">
+      <view class="card-top-bar" style="background:#2c5f8a;"></view>
+      <text class="card-pinyin">{{item.py}}</text>
+      <text class="card-char" style="color:#2c5f8a;">{{item.char}}</text>
+    </view>
+  </view>
+
+  <view class="divider"></view>
+
+  <!-- 鼻韵母 -->
+  <view class="section-header">
+    <text class="section-title">鼻韵母</text>
+    <view class="section-line"></view>
+  </view>
+  <view class="section-desc">共 9 个</view>
+  <view class="grid">
+    <view
+      class="card yunmu-card {{playingId === 'bi_'+item.py ? 'playing' : ''}}"
+      wx:for="{{biList}}" wx:key="py"
+      data-item="{{item}}" data-group="bi"
+      bindtap="onCardTap">
+      <view class="card-top-bar" style="background:#2c5f8a;"></view>
+      <text class="card-pinyin">{{item.py}}</text>
+      <text class="card-char" style="color:#2c5f8a;">{{item.char}}</text>
+    </view>
+  </view>
+
+  <view class="divider"></view>
+
+  <!-- 特殊韵母 -->
+  <view class="section-header">
+    <text class="section-title">特殊韵母</text>
+    <view class="section-line"></view>
+  </view>
+  <view class="section-desc">共 1 个</view>
+  <view class="grid">
+    <view
+      class="card yunmu-card {{playingId === 'te_'+item.py ? 'playing' : ''}}"
+      wx:for="{{teList}}" wx:key="py"
+      data-item="{{item}}" data-group="te"
+      bindtap="onCardTap">
+      <view class="card-top-bar" style="background:#2c5f8a;"></view>
+      <text class="card-pinyin">{{item.py}}</text>
+      <text class="card-char" style="color:#2c5f8a;">{{item.char}}</text>
+    </view>
+  </view>
+
+  <view style="height:40rpx;"></view>
+</scroll-view>
+
+<view class="play-toast {{showToast ? 'show' : ''}}">
+  🔊 {{toastText}}
+</view>

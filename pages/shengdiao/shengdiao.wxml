@@ -1,0 +1,67 @@
+<!-- pages/shengdiao/shengdiao.wxml -->
+<scroll-view scroll-y class="page-container">
+  <view class="intro-banner">
+    <text class="highlight">四声</text>是汉语的声调系统：阴平（第一声）、阳平（第二声）、上声（第三声）、去声（第四声）。
+  </view>
+
+  <!-- a 组 -->
+  <view class="section-header">
+    <text class="section-title">四声练习 — a</text>
+    <view class="section-line"></view>
+  </view>
+  <view class="tone-grid">
+    <view
+      class="tone-card {{playingId === 'a_'+item.tone ? 'playing' : ''}}"
+      wx:for="{{tonesA}}" wx:key="tone"
+      data-item="{{item}}" data-group="a"
+      bindtap="onToneTap">
+      <text class="tone-num">{{item.num}}</text>
+      <text class="tone-pinyin">{{item.py}}</text>
+      <text class="tone-char">{{item.char}}</text>
+    </view>
+  </view>
+
+  <view class="divider"></view>
+
+  <!-- i 组 -->
+  <view class="section-header">
+    <text class="section-title">四声练习 — i</text>
+    <view class="section-line"></view>
+  </view>
+  <view class="tone-grid">
+    <view
+      class="tone-card {{playingId === 'i_'+item.tone ? 'playing' : ''}}"
+      wx:for="{{tonesI}}" wx:key="tone"
+      data-item="{{item}}" data-group="i"
+      bindtap="onToneTap">
+      <text class="tone-num">{{item.num}}</text>
+      <text class="tone-pinyin">{{item.py}}</text>
+      <text class="tone-char">{{item.char}}</text>
+    </view>
+  </view>
+
+  <view class="divider"></view>
+
+  <!-- u 组 -->
+  <view class="section-header">
+    <text class="section-title">四声练习 — u</text>
+    <view class="section-line"></view>
+  </view>
+  <view class="tone-grid">
+    <view
+      class="tone-card {{playingId === 'u_'+item.tone ? 'playing' : ''}}"
+      wx:for="{{tonesU}}" wx:key="tone"
+      data-item="{{item}}" data-group="u"
+      bindtap="onToneTap">
+      <text class="tone-num">{{item.num}}</text>
+      <text class="tone-pinyin">{{item.py}}</text>
+      <text class="tone-char">{{item.char}}</text>
+    </view>
+  </view>
+
+  <view style="height:40rpx;"></view>
+</scroll-view>
+
+<view class="play-toast {{showToast ? 'show' : ''}}">
+  🔊 {{toastText}}
+</view>

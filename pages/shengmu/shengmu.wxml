@@ -1,0 +1,33 @@
+<!-- pages/shengmu/shengmu.wxml -->
+<view class="page-container">
+  <!-- 顶部说明 -->
+  <view class="intro-banner">
+    <text class="highlight">声母</text>共 23 个，是汉语音节开头的辅音。点击卡片即可收听发音。
+  </view>
+
+  <!-- 声母网格 -->
+  <view class="section-header">
+    <text class="section-title">声母表</text>
+    <view class="section-line"></view>
+  </view>
+  <view class="section-desc">共 23 个声母，括号内为代表字</view>
+
+  <view class="grid">
+    <view
+      class="card shengmu-card {{playingId === item.py ? 'playing' : ''}}"
+      wx:for="{{list}}"
+      wx:key="py"
+      data-item="{{item}}"
+      bindtap="onCardTap"
+    >
+      <view class="card-top-bar" style="background:#c0392b;"></view>
+      <text class="card-pinyin">{{item.py}}</text>
+      <text class="card-char" style="color:#c0392b;">{{item.char}}</text>
+    </view>
+  </view>
+</view>
+
+<!-- 底部播放提示 -->
+<view class="play-toast {{showToast ? 'show' : ''}}">
+  🔊 {{toastText}}
+</view>
